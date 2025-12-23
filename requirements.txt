@@ -1,0 +1,30 @@
+# Core Airflow
+apache-airflow>=2.5.0
+
+# OCR Engines
+pytesseract>=0.3.10
+Pillow>=10.0.0
+easyocr>=1.7.0
+boto3>=1.28.0  # For AWS Textract
+google-cloud-vision>=3.4.0  # For Google Vision API
+
+# PDF Processing
+PyPDF2>=3.0.0
+pdfplumber>=0.9.0
+
+# Extraction Libraries
+spacy>=3.7.0
+transformers>=4.30.0
+PyYAML>=6.0
+
+# Cloud Storage
+google-cloud-storage>=2.10.0
+
+# Utilities
+python-dateutil>=2.8.2
+
+# Testing (optional, for development)
+pytest>=7.4.0
+pytest-airflow>=0.1.0
+moto>=4.2.0
+

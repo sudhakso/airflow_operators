@@ -1,0 +1,66 @@
+# Example Extraction Rules Configuration
+# This file demonstrates different extraction rule types
+
+extraction_rules:
+  # Regex-based extraction
+  invoice_number:
+    type: regex
+    pattern: '(?:Invoice|INV|Invoice\s+Number)[\s:]*([A-Z0-9-]+)'
+    flags: ['IGNORECASE', 'MULTILINE']
+    required: true
+    
+  date:
+    type: regex
+    pattern: '\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}'
+    required: true
+    
+  total_amount:
+    type: regex
+    pattern: '(?:Total|Amount)[\s:]*\$?([\d,]+\.?\d*)'
+    flags: ['IGNORECASE']
+    required: true
+    
+  email:
+    type: regex
+    pattern: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+    required: false
+    
+  phone:
+    type: regex
+    pattern: '\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}'
+    required: false
+    
+  # Template-based extraction (fixed positions)
+  # Requires OCR coordinates
+  vendor_name:
+    type: template
+    position:
+      x: 100
+      y: 50
+      width: 300
+      height: 30
+    required: true
+    
+  # NLP-based extraction
+  company_name:
+    type: nlp
+    entity_type: 'ORG'  # Organization entity
+    model: 'en_core_web_sm'
+    required: false
+    
+  # ML model-based extraction
+  # custom_field:
+  #   type: ml_model
+  #   model_path: 'models/custom_extractor.pkl'
+  #   input_format: 'text'
+  #   required: false
+
+# Output configuration
+output:
+  format: json  # json, csv, or custom
+  include_confidence: true
+  include_raw_text: false
+  validation:
+    strict: false  # Fail if required fields are missing
+    min_confidence: 0.7
+
